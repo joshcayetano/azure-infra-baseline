@@ -1,0 +1,20 @@
+# azure-infra-baseline — terraform.tfvars.example
+# Copy to terraform.tfvars and adjust values before running.
+# Do NOT commit terraform.tfvars to source control if it contains sensitive values.
+
+project        = "infra"
+environment    = "dev"
+location       = "westus2"
+location_short = "wus2"
+owner          = "your-team-name"
+
+vnet_cidr = "10.10.0.0/16"
+
+subnet_cidrs = {
+  management = "10.10.0.0/24"
+  workloads  = "10.10.1.0/24"
+  dmz        = "10.10.2.0/24"
+}
+
+# Restrict this to your VPN egress IP or office IP range in production
+trusted_mgmt_cidr = "10.0.0.0/8"
